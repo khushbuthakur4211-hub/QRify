@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR code · QRify</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<main class="result-page">
+  <div class="card result-card">
+  {% if meta %}
+    <h1>Your QR code is ready</h1>
+    <img class="qr-img" src="{{ url_for('static', filename='generated/' ~ meta.id ~ '.png') }}" alt="Generated QR code">
+    <p class="muted">Encoded {{ meta.kind }}:</p>
+    <p class="encoded">{{ meta.content }}</p>
+    <div class="btn-row">
+      {% for e in ['png','jpg','svg'] %}
+      <a class="btn btn-ghost" href="{{ url_for('download', filename=meta.id ~ '.' ~ e) }}"><i class="fa-solid fa-download"></i> {{ e|upper }}</a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <h1>Page not found</h1><p class="muted">This QR code does not exist or has been removed.</p>
+  {% endif %}
+    <a class="btn btn-primary" href="{{ url_for('index') }}#generator"><i class="fa-solid fa-plus"></i> Create another</a>
+  </div>
+</main>
+</body>
+</html>
